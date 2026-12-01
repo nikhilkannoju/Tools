@@ -1,0 +1,164 @@
+{
+  "version": "v1",
+  "iteration": 3,
+  "timestamp": "2026-12-01T14:01:09Z",
+  "test_type": "best-practices",
+  "passing_score": 100,
+  "score": 100,
+  "result": "passed",
+  "summary": {
+    "total": 17,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 3,
+    "warning": 0,
+    "errored": 0,
+    "low_confidence": 0,
+    "avg_confidence": "high"
+  },
+  "tests": [
+    {
+      "id": "BP-01",
+      "name": "Effective description",
+      "result": "passed",
+      "confidence": "high",
+      "reasoning": "The description uses imperative phrasing ('Use this skill when investigating...'), focuses on user intent (investigating a problem or alarm with ElastiCache), explicitly lists trigger contexts (node-based/serverless, Valkey/Redis OSS/Memcached, even if only symptom is described), explicitly excludes out-of-scope contexts (creation, sizing, migration, self-managed engines), and is a concise single paragraph.",
+      "evidence": "Use this skill when investigating a problem with an application's use of Amazon ElastiCache (node-based or serverless; Valkey, Redis OSS or Memcached), or an alarm on an ElastiCache metric, even if only the symptom is described.",
+      "agent_skills_spec_reference": "https://agentskills.io/skill-creation/optimizing-descriptions"
+    },
+    {
+      "id": "BP-02",
+      "name": "Verbosity and conciseness",
+      "result": "passed",
+      "confidence": "high",
+      "reasoning": "The body consists entirely of domain-specific rules (e.g., no data-plane access, metric billing considerations, read-only investigation constraints) and procedural steps specific to ElastiCache. It does not explain generic concepts like what a cache is or how CloudWatch works.",
+      "evidence": "\"No data-plane access. The cache endpoint is inside the customer's VPC, and you run outside it, so do not try to connect.\"",
+      "agent_skills_spec_reference": "https://agentskills.io/skill-creation/best-practices#add-what-the-agent-lacks-omit-what-it-knows"
+    },
+    {
+      "id": "BP-03",
+      "name": "Detailed reference materials must not be in body",
+      "result": "passed",
+      "confidence": "medium",
+      "reasoning": "The body keeps detailed material (metric queries, parameter lists, log formats, engine command specifics) in reference files and only states rules and pointers in the body. No large data tables or lookup tables are embedded in the body itself; the small symptom-to-runbook tables are navigational, not reference data.",
+      "evidence": "\"Map the reported symptom to its runbook here, before collecting any evidence... | The application reports | Runbook |\" followed by a 1-row table linking to references/runbook-latency-and-timeouts.md",
+      "agent_skills_spec_reference": "https://agentskills.io/skill-creation/best-practices#structure-large-skills-with-progressive-disclosure"
+    },
+    {
+      "id": "BP-04",
+      "name": "Reference files must be linked",
+      "result": "passed",
+      "confidence": "high",
+      "reasoning": "Every file in references/ is linked with a markdown link in the body, confirmed in the Reference files section and inline throughout the workflow steps.",
+      "evidence": "\"[references/instruction-discover-deployment.md](references/instruction-discover-deployment.md): Step 1, for every investigation.\" and similar links for all 10 reference files are present."
+    },
+    {
+      "id": "BP-05",
+      "name": "Reference links must specify when to load",
+      "result": "passed",
+      "confidence": "high",
+      "reasoning": "Each reference link in the 'Reference files' section and inline in the workflow specifies the trigger condition (e.g., 'when the operator reports...', 'for serverless, Redis OSS and Memcached', 'when the operator quotes an engine error reply').",
+      "evidence": "\"[references/instruction-error-replies.md](references/instruction-error-replies.md): Step 4, when the operator quotes an engine error reply or the error metrics show one.\"",
+      "agent_skills_spec_reference": "https://agentskills.io/skill-creation/best-practices#structure-large-skills-with-progressive-disclosure"
+    },
+    {
+      "id": "BP-06",
+      "name": "Reference path format",
+      "result": "passed",
+      "confidence": "high",
+      "reasoning": "All reference links use relative paths rooted at 'references/' with no absolute paths or parent traversal.",
+      "evidence": "\"[references/instruction-discover-deployment.md](references/instruction-discover-deployment.md)\"",
+      "agent_skills_spec_reference": "https://agentskills.io/specification#file-references"
+    },
+    {
+      "id": "BP-07",
+      "name": "Prescription vs description",
+      "result": "passed",
+      "confidence": "medium",
+      "reasoning": "Fragile operations like applying mitigations (Step 7) are highly prescriptive with exact pre-check/approval/verify/report structure, while judgment-heavy tasks like cause evaluation (Step 4) give reasoned guidance with explanations rather than rigid steps, appropriately matching prescriptiveness to fragility.",
+      "evidence": "\"1. Pre-check: run the entry's read-only checks and quote the values... 3. After approval, apply it, then wait for the entry's verification signal over at least 5 one-minute datapoints...\" contrasted with \"Mark each cause confirmed... ruled out... or unknown... More than one cause can be confirmed: report one primary cause and the contributing ones\"",
+      "agent_skills_spec_reference": "https://agentskills.io/skill-creation/best-practices#match-specificity-to-fragility"
+    },
+    {
+      "id": "BP-08",
+      "name": "Defaults, not menus",
+      "result": "passed",
+      "confidence": "medium",
+      "reasoning": "Where multiple metric paths exist, the skill gives clear default guidance per deployment type rather than listing options as equal menu items, e.g., directing OTel for node-based Valkey and classic for others.",
+      "evidence": "\"For node-based Valkey, query both metric paths, not classic only as a fallback... Classic gives the signals OpenTelemetry does not emit\"",
+      "agent_skills_spec_reference": "https://agentskills.io/skill-creation/best-practices#provide-defaults-not-menus"
+    },
+    {
+      "id": "BP-09",
+      "name": "Favor procedures over declarations",
+      "result": "passed",
+      "confidence": "high",
+      "reasoning": "The workflow teaches a generalizable procedure (identify deployment, pick runbook, collect evidence, judge causes, validate, report, mitigate) applicable to any ElastiCache incident, not a one-off instance-specific task.",
+      "evidence": "\"Copy this checklist and complete every step in order.\" followed by generic steps like \"Step 4: Judge every cause\"",
+      "agent_skills_spec_reference": "https://agentskills.io/skill-creation/best-practices#favor-procedures-over-declarations"
+    },
+    {
+      "id": "BP-10",
+      "name": "Gotchas section",
+      "result": "passed",
+      "confidence": "medium",
+      "reasoning": "The Rules section functions as a gotchas section, documenting many non-obvious, environment-specific facts the agent would otherwise get wrong (e.g., billing from PromQL queries, no data-plane access, metrics missing from OTel for Redis OSS).",
+      "evidence": "\"ElastiCache for Redis OSS is covered with classic metrics only: it has no OpenTelemetry metrics, and older versions lack some metrics and commands.\"",
+      "agent_skills_spec_reference": "https://agentskills.io/skill-creation/best-practices#gotchas-sections"
+    },
+    {
+      "id": "BP-11",
+      "name": "Templates and outputs missing",
+      "result": "passed",
+      "confidence": "high",
+      "reasoning": "The skill provides an explicit, structured output template for reporting findings in Step 6, satisfying the need for structured output in an RCA skill.",
+      "evidence": "\"1. Root cause:... 2. Evidence:... 3. Ruled out:... 4. Remediation:... 5. Gaps:...\"",
+      "agent_skills_spec_reference": "https://agentskills.io/skill-creation/best-practices#templates-for-output-format"
+    },
+    {
+      "id": "BP-12",
+      "name": "Templates and outputs must not be in body",
+      "result": "passed",
+      "confidence": "high",
+      "reasoning": "The inline output template in Step 6 is short (5 bullet items), well under the ~20 line threshold for inline templates.",
+      "evidence": "\"1. Root cause:... 2. Evidence:... 3. Ruled out:... 4. Remediation:... 5. Gaps:...\"",
+      "agent_skills_spec_reference": "https://agentskills.io/skill-creation/best-practices#templates-for-output-format"
+    },
+    {
+      "id": "BP-13",
+      "name": "Asset files must be linked",
+      "result": "skipped",
+      "message": "No files in assets/, so this test does not apply"
+    },
+    {
+      "id": "BP-14",
+      "name": "Asset links must specify when to load",
+      "result": "skipped",
+      "message": "No files in assets/, so this test does not apply"
+    },
+    {
+      "id": "BP-15",
+      "name": "Asset path format",
+      "result": "skipped",
+      "message": "No files in assets/, so this test does not apply"
+    },
+    {
+      "id": "BP-16",
+      "name": "Step-by-step guidance",
+      "result": "passed",
+      "confidence": "high",
+      "reasoning": "The multi-step workflow is presented as a checkbox checklist with 'Step N' labeling, and the detailed sections below use matching '### Step N:' headings referencing the same step numbers.",
+      "evidence": "\"- [ ] Step 1: Identify the deployment\" ... \"### Step 1: Identify the deployment\"",
+      "agent_skills_spec_reference": "https://agentskills.io/skill-creation/best-practices#checklists-for-multi-step-workflows"
+    },
+    {
+      "id": "BP-17",
+      "name": "Validation loops",
+      "result": "passed",
+      "confidence": "high",
+      "reasoning": "Step 5 explicitly instructs the agent to validate its own draft output against a checklist before reporting, covering accuracy of evidence, baseline validity, and completeness of ruled-out causes.",
+      "evidence": "\"### Step 5: Validate before reporting\\n\\nCheck your draft against each point. If one fails, go back to the step that produces the missing evidence, then check again.\"",
+      "agent_skills_spec_reference": "https://agentskills.io/skill-creation/best-practices#validation-loops"
+    }
+  ]
+}
